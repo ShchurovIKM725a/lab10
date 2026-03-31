@@ -1,32 +1,40 @@
-﻿#include <iostream>
-#include <list>
-#include <string>
-#include <algorithm>
+#include <iostream>
 using namespace std;
 
 struct Faculty {
     string name;
-    int debt;
+    int debts;
 };
 
 int main() {
-    list<Faculty> faculties = {
-        {"Faculty of Computer Science", 12},
-        {"Faculty of Mathematics", 5},
-        {"Faculty of Physics", 20},
-        {"Faculty of Economics", 8},
-        {"Faculty of Law", 3}
-    };
+    int n;
+    cout << "Enter number of faculties: ";
+    cin >> n;
 
-    cout << "All faculties:\n";
-    for (const auto& f : faculties)
-        cout << f.name << " - " << f.debt << " debts\n";
+    Faculty f[100]; // або можна задати максимальний розмір
 
-    auto maxIt = max_element(faculties.begin(), faculties.end(),
-        [](const Faculty& a, const Faculty& b) { return a.debt < b.debt; });
-    auto minIt = min_element(faculties.begin(), faculties.end(),
-        [](const Faculty& a, const Faculty& b) { return a.debt < b.debt; });
+    for (int i = 0; i < n; i++) {
+        cout << "Enter name: ";
+        cin >> f[i].name;
+        cout << "Enter debts: ";
+        cin >> f[i].debts;
+    }
 
-    cout << "\nMax debt: " << maxIt->name << " - " << maxIt->debt << " debts\n";
-    cout << "Min debt: " << minIt->name << " - " << minIt->debt << " debts\n";
+    cout << "\nAll faculties:\n";
+    for (int i = 0; i < n; i++) {
+        cout << f[i].name << " " << f[i].debts << endl;
+    }
+
+    int max = 0, min = 0;
+
+    for (int i = 1; i < n; i++) {
+        if (f[i].debts > f[max].debts) max = i;
+        if (f[i].debts < f[min].debts) min = i;
+    }
+
+    cout << "\nMax debts:\n";
+    cout << f[max].name << " " << f[max].debts << endl;
+
+    cout << "\nMin debts:\n";
+    cout << f[min].name << " " << f[min].debts << endl;
 }
